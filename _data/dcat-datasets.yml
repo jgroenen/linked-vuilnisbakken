@@ -1,0 +1,15 @@
+datasets:
+  - id: "VuilnisbakkenDataset"
+    uri: "https://jgroenen.github.io/linked-vuilnisbakken/dataset/vuilnisbakken"
+    title: "Vuilnisbakken in de stad"
+    description: "Alle geregistreerde vuilnisbakken in de openbare ruimte, met locatie en status."
+    publisher: "Gemeente Demo"
+    contactPoint: "mailto:info@gemeente-demo.nl"
+    theme: "http://publications.europa.eu/resource/authority/data-theme/ENVI"
+    keywords: ["vuilnisbak", "afval", "openbare ruimte"]
+    landingPage: "https://jgroenen.github.io/linked-vuilnisbakken/"
+    distribution:
+      uri: "https://jgroenen.github.io/linked-vuilnisbakken/data/vuilnisbakken.csv"
+      format: "text/csv"
+      accessURL: "https://jgroenen.github.io/linked-vuilnisbakken/data/vuilnisbakken.csv"
+      description: "CSV met alle vuilnisbakken."

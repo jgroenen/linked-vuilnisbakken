@@ -1,0 +1,36 @@
+scheme:
+  uri: "https://jgroenen.github.io/linked-vuilnisbakken/skos"
+  prefLabel: "Afvalbeheer vocabulaire"
+  description: "Begrippen rondom vuilnisbakken en hun status in de stad."
+  creator: "Johan Groenen"
+  language: "nl"
+
+concepts:
+  - id: "Vuilnisbak"
+    uri: "https://jgroenen.github.io/linked-vuilnisbakken/concept/Vuilnisbak"
+    prefLabel: "vuilnisbak"
+    altLabel: ["afvalbak"]
+    definition: "Een fysieke afvalbak in de openbare ruimte."
+    broader: []
+    inScheme: "scheme"
+
+  - id: "StatusVol"
+    uri: "https://jgroenen.github.io/linked-vuilnisbakken/concept/StatusVol"
+    prefLabel: "vol"
+    definition: "De toestand waarin een vuilnisbak geleegd moet worden."
+    broader: []
+    inScheme: "scheme"
+
+  - id: "StatusLeeg"
+    uri: "https://jgroenen.github.io/linked-vuilnisbakken/concept/StatusLeeg"
+    prefLabel: "leeg"
+    definition: "De toestand waarin een vuilnisbak recentelijk geleegd is."
+    broader: []
+    inScheme: "scheme"
+
+  - id: "MeldingVuilnisbak"
+    uri: "https://jgroenen.github.io/linked-vuilnisbakken/concept/MeldingVuilnisbak"
+    prefLabel: "melding volle vuilnisbak"
+    definition: "Een melding dat een specifieke vuilnisbak vol is of geleegd is."
+    broader: []
+    inScheme: "scheme"

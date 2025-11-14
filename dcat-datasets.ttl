@@ -1,0 +1,25 @@
+---
+layout: null
+permalink: /dcat-datasets.ttl
+---
+
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+{% for ds in site.data.dcat-datasets.datasets %}
+<{{ ds.uri }}> a dcat:Dataset ;
+    dct:title "{{ ds.title | escape }}"@nl ;
+    dct:description "{{ ds.description | escape }}"@nl ;
+    dct:publisher [ a foaf:Agent ; foaf:name "{{ ds.publisher | escape }}" ] ;
+    dcat:theme <{{ ds.theme }}> ;
+    dcat:keyword {% for kw in ds.keywords %}"{{ kw | escape }}"{% if forloop.last == false %}, {% endif %}{% endfor %} ;
+    dcat:landingPage <{{ ds.landingPage }}> ;
+    dcat:distribution <{{ ds.distribution.uri }}> .
+
+<{{ ds.distribution.uri }}> a dcat:Distribution ;
+    dct:description "{{ ds.distribution.description | escape }}"@nl ;
+    dct:format "{{ ds.distribution.format }}" ;
+    dcat:accessURL <{{ ds.distribution.accessURL }}> .
+{% endfor %}

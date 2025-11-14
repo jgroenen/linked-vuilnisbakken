@@ -1,0 +1,28 @@
+---
+layout: null
+permalink: /skos.ttl
+---
+
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<#scheme> a skos:ConceptScheme ;
+    skos:prefLabel "{{ site.data.skos-vuilnisbakken.scheme.prefLabel | escape }}"@{{ site.data.skos-vuilnisbakken.scheme.language }} ;
+    dct:description "{{ site.data.skos-vuilnisbakken.scheme.description | escape }}"@{{ site.data.skos-vuilnisbakken.scheme.language }} ;
+    dct:creator "{{ site.data.skos-vuilnisbakken.scheme.creator | escape }}" ;
+    dct:identifier "{{ site.data.skos-vuilnisbakken.scheme.uri | escape }}"^^xsd:anyURI .
+
+{% for c in site.data.skos-vuilnisbakken.concepts %}
+<{{ c.uri }}> a skos:Concept ;
+    skos:prefLabel "{{ c.prefLabel | escape }}"@nl ;
+    {% if c.altLabel %}
+    {% for alt in c.altLabel %}
+    skos:altLabel "{{ alt | escape }}"@nl ;
+    {% endfor %}
+    {% endif %}
+    {% if c.definition %}
+    skos:definition "{{ c.definition | escape }}"@nl ;
+    {% endif %}
+    skos:inScheme <#scheme> .
+{% endfor %}

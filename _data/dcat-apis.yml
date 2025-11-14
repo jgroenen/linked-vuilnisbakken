@@ -1,0 +1,9 @@
+apis:
+  - id: "VuilnisbakMeldAPI"
+    uri: "https://jgroenen.github.io/linked-vuilnisbakken/service/vuilnisbak-meld-api"
+    title: "API voor melden en afmelden van volle vuilnisbakken"
+    description: "REST API waarmee meldingen over volle en lege vuilnisbakken kunnen worden geregistreerd."
+    endpointURL: "https://api.demo-gemeente.nl/v1/vuilnisbak-meldingen"
+    servesDataset: "https://jgroenen.github.io/linked-vuilnisbakken/dataset/vuilnisbakken"
+    documentation: "https://jgroenen.github.io/linked-vuilnisbakken/api-docs/vuilnisbak-meld-api.html"
+    conformsTo: "https://raw.githubusercontent.com/.../vuilnisbak-meld-api-openapi.yaml"

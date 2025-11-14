@@ -1,0 +1,18 @@
+---
+layout: null
+permalink: /dcat-apis.ttl
+---
+
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+{% for api in site.data.dcat-apis.apis %}
+<{{ api.uri }}> a dcat:DataService ;
+    dct:title "{{ api.title | escape }}"@nl ;
+    dct:description "{{ api.description | escape }}"@nl ;
+    dcat:endpointURL <{{ api.endpointURL }}> ;
+    dcat:servesDataset <{{ api.servesDataset }}> ;
+    dcat:endpointDescription <{{ api.documentation }}> ;
+    dct:conformsTo <{{ api.conformsTo }}> .
+{% endfor %}
